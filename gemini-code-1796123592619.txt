@@ -1,0 +1,26 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface OdemeIslemcisi {
+  + ode(tutar_tl: float): str
+}
+
+class EskiBankaPos {
+  + tahsilat_yap(kurus: int): str
+}
+
+class BankaPosAdaptor {
+  - _eski_pos: EskiBankaPos
+  + __init__(eski_pos: EskiBankaPos)
+  + ode(tutar_tl: float): str
+}
+
+class Client {
+  + odeme_al(islemci: OdemeIslemcisi, tutar: float): void
+}
+
+OdemeIslemcisi <|.. BankaPosAdaptor : implements
+BankaPosAdaptor o--> EskiBankaPos : adapts
+Client --> OdemeIslemcisi : uses
+
+@enduml

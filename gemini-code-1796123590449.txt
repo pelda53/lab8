@@ -1,0 +1,22 @@
+classDiagram
+    class OdemeIslemcisi {
+        <<interface>>
+        +ode(tutar_tl: float) str
+    }
+
+    class EskiBankaPos {
+        +tahsilat_yap(kurus: int) str
+    }
+
+    class BankaPosAdaptor {
+        -EskiBankaPos _eski_pos
+        +ode(tutar_tl: float) str
+    }
+
+    class Client {
+        +odeme_al(islemci: OdemeIslemcisi, tutar: float) void
+    }
+
+    OdemeIslemcisi <|.. BankaPosAdaptor : implements
+    BankaPosAdaptor o-- EskiBankaPos : delegates to
+    Client --> OdemeIslemcisi : uses
